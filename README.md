@@ -1,6 +1,6 @@
-# Ban Ca
+# Sky Defender: Agri War
 
-Game bắn cá viết bằng `pygame`, có hỗ trợ điều khiển bằng tay qua webcam.
+Game bảo vệ nông trại chống côn trùng đột biến viết bằng `pygame`, có hỗ trợ điều khiển bằng tay qua webcam.
 
 ## File chính
 

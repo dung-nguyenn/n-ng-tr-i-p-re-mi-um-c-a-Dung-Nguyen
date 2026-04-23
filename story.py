@@ -11,21 +11,27 @@ def show_story(width, height, screen, clock, bg):
     
     # Cốt truyện chi tiết
     story_text = [
-        "🌊 CỐT TRUYỆN",
+        "� CỐT TRUYỆN",
         "",
-        "Đại dương từng rất yên bình…",
+        "Trong một tương lai gần, các nông trại trên khắp thế giới",
+        "bị tàn phá bởi những loài côn trùng đột biến như ong sát thủ",
+        "và sâu hại khổng lồ.",
         "",
-        "Cho đến khi một nguồn năng lượng bí ẩn xuất hiện,",
-        "khiến các sinh vật biển trở nên hung dữ",
-        "và mất kiểm soát.",
+        "Trước nguy cơ mất trắng mùa màng, một kỹ sư trẻ",
+        "đã chế tạo ra một chiếc drone chiến đấu để bảo vệ",
+        "nông trại của mình.",
         "",
-        "Bạn là thợ săn được chọn, mang theo",
-        "khẩu súng năng lượng để tiêu diệt những sinh vật",
-        "bị biến đổi và khôi phục lại sự cân bằng cho biển cả.",
+        "Từ trên không, người chơi điều khiển máy bay tiêu diệt",
+        "từng đợt côn trùng tấn công, bảo vệ cây trồng",
+        "và thu thập tài nguyên để nâng cấp vũ khí.",
         "",
-        "Hãy chiến đấu, thu thập sức mạnh…",
-        "và đối mặt với sinh vật trùm",
-        "đang ẩn sâu dưới đáy đại dương.",
+        "Càng tiến sâu, người chơi phát hiện ra nguyên nhân",
+        "của thảm họa không chỉ là tự nhiên mà còn liên quan",
+        "đến một loại virus sinh học bí ẩn.",
+        "",
+        "Để cứu lấy nông trại và ngăn chặn thảm họa lan rộng,",
+        "bạn phải chiến đấu qua nhiều đợt tấn công",
+        "và cuối cùng đối đầu với 'Nữ hoàng côn trùng'.",
         "",
         "👉 Nhấn để bắt đầu hành trình!"
     ]
@@ -74,13 +80,13 @@ def show_story(width, height, screen, clock, bg):
 
 
 def show_gun_transition(width, height, screen, clock, bg):
-    """Hiển thị súng và transition text trước khi vào game"""
+    """Hiển thị drone và transition text trước khi vào game"""
     
     gun_font = pygame.font.Font("C:/Windows/Fonts/tahoma.ttf", 32)
-    transition_text = "Sẽ có những con cá phải trả gió..."
+    transition_text = "loading..."
     
     # Load gun image
-    gun_img = pygame.image.load("TaiNguyen/sung.png")
+    gun_img = pygame.image.load("TaiNguyen/sung sieu cap.png")
     gun_img = pygame.transform.scale(gun_img, (150, 150))
     
     show_transition = True

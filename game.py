@@ -46,6 +46,7 @@ def play_game(width, height, screen, clock, font, bg, fish_imgs, gun_img, smoke_
     gun_x = width // 2
     gun_y = height - 120
     boom_active = False
+    early_exit = False  # Cờ đánh dấu thoát sớm
 
     hand_controller = None
     use_hand_control = False
@@ -161,7 +162,11 @@ def play_game(width, height, screen, clock, font, bg, fish_imgs, gun_img, smoke_
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                running = False
+                if score < target_score:
+                    early_exit = True
+                    running = False
+                else:
+                    return -2
 
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_p:
@@ -174,12 +179,21 @@ def play_game(width, height, screen, clock, font, bg, fish_imgs, gun_img, smoke_
             if event.type == pygame.MOUSEBUTTONDOWN:
                 mx, my = pygame.mouse.get_pos()
                 if menu_btn.collidepoint(mx, my):
-                    running = False
+                    # Nếu chưa đủ điểm, coi là thua
+                    if score < target_score:
+                        early_exit = True
+                        running = False
+                    else:
+                        # Đủ điểm thì cho thoát bình thường
+                        running = False
                 if mute_btn.collidepoint(mx, my):
                     sound_on = not sound_on
                 if pause_btn.collidepoint(mx, my):
                     pause = not pause
                 elif width - 110 < mx < width - 10 and 10 < my < 60:
+                    # Click ngoài vùng button (có thể close game)
+                    if score < target_score:
+                        early_exit = True
                     running = False
                 elif ammo >= power and my < height - 80:
                     ammo -= power
@@ -346,14 +360,23 @@ def play_game(width, height, screen, clock, font, bg, fish_imgs, gun_img, smoke_
             fail_text = pygame.font.Font("C:/Windows/Fonts/arial.ttf", 40).render(TEXT_GAMEOVER_FAIL, True, (255, 100, 100))
             score_text = font.render(f"{TEXT_SCORE}: {score}/{target_score}", True, (255, 200, 100))
 
-            btn_w, btn_h = 200, 60
-            retry_btn_x = width // 2 - btn_w // 2
+            btn_w, btn_h = 180, 60
+            
+            # Nút "Chơi lại" ở bên trái
+            retry_btn_x = width // 2 - btn_w - 20
             retry_btn_y = height // 2 + 80
             pygame.draw.rect(screen, (100, 150, 255), (retry_btn_x, retry_btn_y, btn_w, btn_h))
             pygame.draw.rect(screen, (255, 255, 255), (retry_btn_x, retry_btn_y, btn_w, btn_h), 3)
-
-            retry_text = pygame.font.Font("C:/Windows/Fonts/arial.ttf", 32).render(TEXT_RETRY, True, (255, 255, 255))
+            retry_text = pygame.font.Font("C:/Windows/Fonts/arial.ttf", 28).render("Chơi lại", True, (255, 255, 255))
             screen.blit(retry_text, (retry_btn_x + btn_w // 2 - retry_text.get_width() // 2, retry_btn_y + btn_h // 2 - retry_text.get_height() // 2))
+            
+            # Nút "Menu" ở bên phải
+            menu_btn_x = width // 2 + 20
+            menu_btn_y = height // 2 + 80
+            pygame.draw.rect(screen, (150, 100, 100), (menu_btn_x, menu_btn_y, btn_w, btn_h))
+            pygame.draw.rect(screen, (255, 255, 255), (menu_btn_x, menu_btn_y, btn_w, btn_h), 3)
+            menu_text = pygame.font.Font("C:/Windows/Fonts/arial.ttf", 28).render("Menu", True, (255, 255, 255))
+            screen.blit(menu_text, (menu_btn_x + btn_w // 2 - menu_text.get_width() // 2, menu_btn_y + btn_h // 2 - menu_text.get_height() // 2))
 
             screen.blit(game_over_text, (width // 2 - game_over_text.get_width() // 2, height // 2 - 150))
             screen.blit(fail_text, (width // 2 - fail_text.get_width() // 2, height // 2 - 80))
@@ -366,10 +389,18 @@ def play_game(width, height, screen, clock, font, bg, fish_imgs, gun_img, smoke_
                     sys.exit()
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     mx, my = pygame.mouse.get_pos()
+                    # Nút "Chơi lại"
                     if retry_btn_x < mx < retry_btn_x + btn_w and retry_btn_y < my < retry_btn_y + btn_h:
                         return -1
+                    # Nút "Menu"
+                    if menu_btn_x < mx < menu_btn_x + btn_w and menu_btn_y < my < menu_btn_y + btn_h:
+                        return -3  # Giá trị đặc biệt: quay về menu
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-                    return -1
+                    # Nếu thoát sớm, ấn Space mặc định là Menu
+                    if early_exit:
+                        return -3
+                    else:
+                        return -1
 
             pygame.display.flip()
             clock.tick(60)

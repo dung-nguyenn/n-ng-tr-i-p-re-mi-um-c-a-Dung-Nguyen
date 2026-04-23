@@ -5,7 +5,7 @@ def show_intro(width, height, screen, clock, bg):
     """Hiển thị màn hình mở đầu"""
     
     # Font cho title
-    title_font = pygame.font.Font("C:/Windows/Fonts/tahoma.ttf", 80)
+    title_font = pygame.font.Font("C:/Windows/Fonts/tahoma.ttf", 60)
     subtitle_font = pygame.font.Font("C:/Windows/Fonts/tahoma.ttf", 40)
     btn_font = pygame.font.Font("C:/Windows/Fonts/tahoma.ttf", 36)
     
@@ -21,8 +21,8 @@ def show_intro(width, height, screen, clock, bg):
         screen.blit(overlay, (0, 0))
         
         # Vẽ title
-        title = title_font.render("BẮN CÁ ĂN XU", True, (255, 215, 0))
-        title_shadow = title_font.render("BẮN CÁ ĂN XU", True, (100, 50, 0))
+        title = title_font.render("SKY DEFENDER: AGRI WAR", True, (255, 215, 0))
+        title_shadow = title_font.render("SKY DEFENDER: AGRI WAR", True, (100, 50, 0))
         screen.blit(title_shadow, (width//2 - title.get_width()//2 + 3, height//2 - 150 + 3))
         screen.blit(title, (width//2 - title.get_width()//2, height//2 - 150))
         
